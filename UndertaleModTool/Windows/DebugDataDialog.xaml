@@ -1,0 +1,32 @@
+﻿<Window x:Class="UndertaleModTool.DebugDataDialog"
+        IsVisibleChanged="Window_IsVisibleChanged"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:UndertaleModTool"
+        mc:Ignorable="d"
+        Title="调试数据" Height="Auto" Width="400" SizeToContent="Height" WindowStartupLocation="CenterOwner">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <TextBlock Grid.Row="0" Margin="3,3,3,18">调试器已启用。是否要生成调试器数据？</TextBlock>
+        <local:ButtonDark Grid.Row="1" Margin="3" Click="Button1_Click">反编译</local:ButtonDark>
+        <TextBlock Grid.Row="2" Margin="3" TextWrapping="Wrap">保存时反编译整个源代码，以便在调试器中显示</TextBlock>
+        <TextBlock Grid.Row="3" FontStyle="Italic" Foreground="DarkGray" Margin="3">注意：尚不支持断点！脚本入口点除外</TextBlock>
+        <local:ButtonDark Grid.Row="4" Margin="3" Click="Button2_Click">反汇编，部分断点</local:ButtonDark>
+        <TextBlock Grid.Row="5" Margin="3" TextWrapping="Wrap"><Run Text="完整反汇编，但只能在B、BR、BT、POP、POPZ、RET"/><Run Language="zh-cn" Text=" "/><Run Text="和"/><Run Language="zh-cn" Text=" "/><Run Text="EXIT"/><Run Language="zh-cn" Text=" "/><Run Text="指令上设置断点。这仍然远远超出了那个可怜的"/><Run Language="zh-cn" Text=" "/><Run Text="GMS"/><Run Language="zh-cn" Text=" "/><Run Text="调试器的设计处理能力，因此请留出最多5分钟让其加载数据文件（是的，认真的）"/></TextBlock>
+        <local:ButtonDark Grid.Row="6" Margin="3" Click="Button3_Click">反汇编，完整断点</local:ButtonDark>
+        <TextBlock Grid.Row="7" Margin="3" TextWrapping="Wrap">等待约15分钟后放弃，甚至不要尝试这个</TextBlock>
+        <local:ButtonDark Grid.Row="8" Margin="3" Click="Button4_Click">无调试数据</local:ButtonDark>
+    </Grid>
+</Window>

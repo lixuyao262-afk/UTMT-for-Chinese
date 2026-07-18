@@ -1,0 +1,48 @@
+<TreeViewItem x:Class="UndertaleModTool.ResourceListTreeViewItem"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:UndertaleModTool"
+             xmlns:undertalelib="clr-namespace:UndertaleModLib;assembly=UndertaleModLib"
+             mc:Ignorable="d">
+
+    <TreeViewItem.Resources>
+        <DataTemplate x:Key="DefaultNullItemTemplate">
+            <TextBlock Text="(空)"/>
+        </DataTemplate>
+
+        <local:ImplementsInterfaceConverter x:Key="ImplementsInterfaceConverter"/>
+
+        <local:ContextMenuDark x:Key="UndertaleResourceMenu" Opened="MenuItem_ContextMenuOpened">
+            <MenuItem Header="在新标签页中打开" Click="MenuItem_OpenInNewTab_Click"/>
+            <MenuItem Header="查找所有引用" Click="MenuItem_FindAllReferences_Click" Name="FindAllReferences"/>
+            <MenuItem Header="复制名称到剪贴板" Click="MenuItem_CopyName_Click"/>
+            <MenuItem Header="删除" Click="MenuItem_Delete_Click"/>
+        </local:ContextMenuDark>
+
+        <!-- TODO：需要某种方式来知道 ID，IndexOf 不可靠 -->
+        <local:ContextMenuDark x:Key="NullItemReplaceMenu" Opened="MenuItem_NullDataContext_ContextMenuOpened">
+            <!--<MenuItem IsEnabled="False" Header="ID: " Name="ObjectIdLabel" />
+            <Separator />-->
+            <MenuItem IsEnabled="False" Header="原地添加（未实现）" />
+        </local:ContextMenuDark>
+
+        <Style x:Key="UndertaleModTool.ResourceListTreeViewItem.ItemContainerStyle" TargetType="{x:Type TreeViewItem}" BasedOn="{StaticResource {x:Type TreeViewItem}}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding ., Converter={StaticResource ImplementsInterfaceConverter}, ConverterParameter={x:Type undertalelib:UndertaleResource}}" Value="True">
+                    <Setter Property="ContextMenu" Value="{StaticResource UndertaleResourceMenu}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding .}" Value="{x:Null}">
+                    <Setter Property="Foreground" Value="Gray"/>
+                    <Setter Property="ContextMenu" Value="{StaticResource NullItemReplaceMenu}"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </TreeViewItem.Resources>
+
+    <TreeViewItem.ItemContainerStyle>
+        <StaticResource ResourceKey="UndertaleModTool.ResourceListTreeViewItem.ItemContainerStyle"/>
+    </TreeViewItem.ItemContainerStyle>
+
+</TreeViewItem>

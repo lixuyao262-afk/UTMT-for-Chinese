@@ -1,0 +1,160 @@
+﻿<Window x:Class="UndertaleModTool.SettingsWindow"
+        IsVisibleChanged="Window_IsVisibleChanged"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:UndertaleModTool"
+        mc:Ignorable="d"
+        Title="设置" Height="Auto" Width="800" SizeToContent="Height" WindowStartupLocation="CenterOwner" UseLayoutRounding="False">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Controls/TransparencyGridBrush.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="10">
+            <Grid.Resources>
+                <Style TargetType="{x:Type Label}">
+                    <Setter Property="Padding" Value="0"/>
+                    <Setter Property="Margin" Value="3"/>
+                </Style>
+                <Style TargetType="{x:Type TextBlock}">
+                    <Setter Property="Margin" Value="3"/>
+                </Style>
+                <Style TargetType="{x:Type local:TextBoxDark}">
+                    <Setter Property="Margin" Value="3"/>
+                </Style>
+                <Style TargetType="{x:Type CheckBox}">
+                    <Setter Property="Margin" Value="3"/>
+                </Style>
+                <Style TargetType="{x:Type local:ButtonDark}">
+                    <Setter Property="Margin" Value="3"/>
+                </Style>
+                <Style TargetType="{x:Type Separator}">
+                    <Setter Property="Margin" Value="10"/>
+                </Style>
+            </Grid.Resources>
+            <StackPanel Grid.IsSharedSizeScope="True">
+                <Grid ToolTip="仅当您想使用Studio运行器而不是.exe或在调试器下运行游戏时才需要。">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition SharedSizeGroup="g1" Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Label Content="GameMaker: Studio 1.4 路径："/>
+                    <local:TextBoxDark Grid.Column="1" Text="{Binding GameMakerStudioPath}"/>
+                </Grid>
+
+                <Grid ToolTip="仅当您想使用Studio运行器而不是.exe运行GMS2游戏时才需要。">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition SharedSizeGroup="g1" Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Label Content="GameMaker Studio 2 时间线路径："/>
+                    <local:TextBoxDark Grid.Column="1" Text="{Binding GameMakerStudio2RuntimesPath}"/>
+                </Grid>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <CheckBox IsChecked="{Binding AssetOrderSwappingEnabled}" Content="启用资源顺序交换" ToolTip="切换是否允许在资产选项卡中拖放资产以改变其在列表中的位置。默认禁用。"/>
+                        <CheckBox IsChecked="{Binding AutomaticFileAssociation}" Content="自动关联 GameMaker 数据文件" ToolTip="自动文件关联。默认启用。"/>
+                        <CheckBox IsChecked="{Binding ShowDebuggerOption}" Content="显示 ” 在 GMS 调试器中运行游戏 “ 文件选项" ToolTip="是否在“文件”菜单中显示该选项。默认禁用。"/>
+                        <CheckBox IsChecked="{Binding RememberWindowPlacements}" Content="记住上次窗口位置和大小" ToolTip="是否在启动新工具实例时恢复窗口位置和大小。默认禁用。"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1">
+                        <CheckBox IsChecked="{Binding WarnOnClose}" Content="关闭前提示保存" ToolTip="关闭前提示保存。默认启用。"/>
+                        <CheckBox IsChecked="{Binding TempRunMessageShow}" Content="临时运行时警告" ToolTip="临时运行时警告。默认启用。"/>
+                        <CheckBox IsChecked="{Binding ShowNullEntriesInResourceTree}" Content="在资源树中显示空条目" ToolTip="是否在资源树中显示空条目，在GM 2024.11+游戏中这些通常是编译器移除的未使用资产。由于GUI支持有限，默认禁用。"/>
+                        <CheckBox IsChecked="{Binding RecompileAllCodeSourcesOnProjectSave}" Content="保存项目数据文件时重新编译所有源GML" ToolTip="是否在保存数据文件（包括临时运行）时重新编译当前加载项目中包含的所有GML源代码。默认禁用。"/>
+                    </StackPanel>
+                </Grid>
+
+                <Separator/>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <CheckBox IsChecked="{Binding EnableDarkMode}" Content="启用暗色模式" ToolTip="使程序界面变暗。默认禁用。"/>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="透明网格颜色："/>
+                            <local:TextBoxDark Width="80" Text="{Binding TransparencyGridColor1}" />
+                            <local:TextBoxDark Width="80" Text="{Binding TransparencyGridColor2}" />
+                            <Canvas Margin="3" Width="16" Height="16" Background="{DynamicResource TransparencyGridBrushBrush}"></Canvas>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1">
+                        <local:ButtonDark Click="GMLSettingsButton_Click" Padding="8,2,8,2" HorizontalAlignment="Left" VerticalAlignment="Top">GML编译器/反编译器设置</local:ButtonDark>
+                    </StackPanel>
+                </Grid>
+
+                <Separator/>
+
+                <Grid>
+                    <Grid Grid.IsSharedSizeScope="True">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <Grid ToolTip="此选项全局覆盖基于房间中最常用图块宽度自动分配的房间网格宽度。">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition SharedSizeGroup="g2" Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <CheckBox Name="gridWidthCheckbox" IsChecked="{Binding GridWidthEnabled}" Content="全局网格宽度" />
+                                <local:TextBoxDark Grid.Column="1" IsEnabled="{Binding ElementName=gridWidthCheckbox, Path=IsChecked}" Text="{Binding GlobalGridWidth}"/>
+                            </Grid>
+                            <Grid ToolTip="此选项全局覆盖基于房间中最常用图块高度自动分配的房间网格高度。">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition SharedSizeGroup="g2" Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <CheckBox Name="gridHeightCheckbox" IsChecked="{Binding GridHeightEnabled}" Content="全局网格高度"/>
+                                <local:TextBoxDark  Grid.Column="1" IsEnabled="{Binding ElementName=gridHeightCheckbox, Path=IsChecked}" Text="{Binding GlobalGridHeight}"/>
+                            </Grid>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1">
+                            <Grid ToolTip="此选项全局覆盖房间网格粗细的自动分配。">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition SharedSizeGroup="g2" Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <CheckBox Name="gridThicknessCheckBox" IsChecked="{Binding GridThicknessEnabled}" Content="全局网格粗细"/>
+                                <local:TextBoxDark Grid.Column="1" IsEnabled="{Binding ElementName=gridThicknessCheckBox, Path=IsChecked}" Text="{Binding GlobalGridThickness}"/>
+                            </Grid>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+
+                <Separator/>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <local:ButtonDark Grid.Column="0" Click="AppDataButton_Click" Padding="8,2,8,2" HorizontalAlignment="Left">打开应用程序数据文件夹</local:ButtonDark>
+                    <local:ButtonDark Grid.Column="1" Click="UpdateAppButton_Click" Padding="8,2,8,2" HorizontalAlignment="Right" x:Name="UpdateAppButton" Visibility="{Binding UpdaterButtonVisibility}">更新应用到最新提交</local:ButtonDark>
+                </Grid>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</Window>

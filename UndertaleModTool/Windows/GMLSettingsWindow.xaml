@@ -1,0 +1,186 @@
+﻿<Window x:Class="UndertaleModTool.GMLSettingsWindow"
+        IsVisibleChanged="Window_IsVisibleChanged"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:UndertaleModTool"
+        xmlns:sys="clr-namespace:System;assembly=mscorlib"
+        mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance Type=local:Settings}"
+        Title="设置 - GML 编译器/反编译器" Height="Auto" Width="700" SizeToContent="Height" WindowStartupLocation="CenterOwner">
+    <Window.Resources>
+        <ObjectDataProvider MethodName="GetValues" ObjectType="{x:Type sys:Enum}" x:Key="IndentStyleKind">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="local:DecompilerSettings+IndentStyleKind" />
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+        <local:IndentStyleConverter x:Key="IndentStyleConverter"/>
+    </Window.Resources>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <TextBlock Text="通用设置（编译器与反编译器）" Margin="10,10,10,4" FontWeight="Bold"
+                       ToolTip="适用于编译器和反编译器的设置，旨在简化 GML 代码编辑。"/>
+            <Grid Margin="10,0,10,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <CheckBox Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Margin="3" Content="使用 CSS 十六进制颜色字面量" ToolTip="启用后，颜色常量可以使用 #RRGGBB 十六进制格式书写。"
+                    IsChecked="{Binding DecompilerSettings.UseCSSColors}"/>
+
+                <TextBlock Grid.Row="1" Grid.Column="2" Margin="3" Text="具名实例 ID 前缀：" ToolTip="反编译器发现具名实例 ID 时使用的前缀，也用于编译。如果与变量名冲突，请更改此值。"/>
+                <local:TextBoxDark Grid.Row="1" Grid.Column="3" Margin="3" Grid.ColumnSpan="1" 
+                    Text="{Binding InstanceIdPrefix}"/>
+            </Grid>
+            <Separator Margin="10,0,10,0"/>
+            <TextBlock Text="反编译器设置" Margin="10,10,10,4" FontWeight="Bold"
+                       ToolTip="仅适用于 GML 反编译器的设置，不影响 GML 编译。并非对所有脚本生效。"/>
+            <Grid Margin="10,0,10,3">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <CheckBox Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Margin="3" Content="始终使用分号" ToolTip="启用后，所有可以加分号的语句都会加上分号。"
+                    IsChecked="{Binding DecompilerSettings.UseSemicolon}"/>
+
+                <TextBlock Grid.Row="0" Grid.Column="2" Margin="3,3,6,3" Text="缩进样式：" ToolTip="打印反编译代码时使用的缩进样式。"/>
+                <local:ComboBoxDark Grid.Column="3" 
+                    ItemsSource="{Binding Source={StaticResource IndentStyleKind}}" SelectedItem="{Binding DecompilerSettings.IndentStyle}">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Converter={StaticResource IndentStyleConverter}}"/>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </local:ComboBoxDark>
+
+                <CheckBox Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Margin="3" Content="左花括号放在同一行" ToolTip="启用后，用于开始代码块的左花括号将放在所属语句的同一行，而不是单独一行。"
+                    IsChecked="{Binding DecompilerSettings.OpenBlockBraceOnSameLine}"/>
+
+                <CheckBox Grid.Row="1" Grid.Column="2" Grid.ColumnSpan="2" Margin="3" Content="单行代码块去除花括号" ToolTip="启用后，仅包含一行的代码块将尽可能去掉花括号。对于 if/else 链，所有块都必须只有一行。"
+                    IsChecked="{Binding DecompilerSettings.RemoveSingleLineBlockBraces}"/>
+
+                <CheckBox Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Margin="3" Content="创建枚举声明" ToolTip="启用后，反编译过程中识别的枚举声明将始终打印到反编译输出中。"
+                    IsChecked="{Binding DecompilerSettings.CreateEnumDeclarations}"/>
+
+                <CheckBox Grid.Row="2" Grid.Column="2" Grid.ColumnSpan="2" Margin="3" Content="枚举/宏声明置于代码顶部" ToolTip="启用后，枚举和宏将出现在反编译输出的开头（顶部），而不是结尾（底部）。"
+                    IsChecked="{Binding DecompilerSettings.MacroDeclarationsAtTop}"/>
+
+                <CheckBox Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Margin="3" Content="打印警告" ToolTip="启用后，反编译期间生成的警告将以注释形式打印。"
+                    IsChecked="{Binding DecompilerSettings.PrintWarnings}"/>
+
+                <CheckBox Grid.Row="3" Grid.Column="2" Grid.ColumnSpan="2" Margin="3" Content="允许 VM 栈上残留数据" ToolTip="启用后，VM 栈上残留的数据将被视为警告而非错误。"
+                    IsChecked="{Binding DecompilerSettings.AllowLeftoverDataOnStack}"/>
+            </Grid>
+            <Grid Margin="10,3,10,3">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="110"/>
+                    <ColumnDefinition Width="*" MinWidth="60"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="3" Grid.Column="0" Margin="3" Text="添加空行：" ToolTip="选择特定语法，在其前后或周围添加空行。"/>
+                <Grid Grid.Row="3" Grid.Column="2" Margin="3,3,3,3">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" MinWidth="220"/>
+                        <ColumnDefinition Width="Auto" MinWidth="220"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <CheckBox Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Margin="3" Content="分支语句前后"
+                              ToolTip="启用后，在分支语句前后各添加一个空行。" 
+                              IsChecked="{Binding DecompilerSettings.EmptyLineAroundBranchStatements}"/>
+                    <CheckBox Grid.Row="0" Grid.Column="1" VerticalAlignment="Center" Margin="3" Content="局部变量声明之后" 
+                              ToolTip="启用后，在块作用域的局部变量声明之后添加一个空行。" 
+                              IsChecked="{Binding DecompilerSettings.EmptyLineAfterBlockLocals}"/>
+                    <CheckBox Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Margin="3" Content="switch case 之前" 
+                              ToolTip="启用后，在 switch 语句中（一连串）&quot;case&quot; 条目之前添加一个空行。" 
+                              IsChecked="{Binding DecompilerSettings.EmptyLineBeforeSwitchCases}"/>
+                    <CheckBox Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" Margin="3" Content="switch case 之后" 
+                              ToolTip="启用后，在 switch 语句中（一连串）&quot;case&quot; 条目之后添加一个空行。" 
+                              IsChecked="{Binding DecompilerSettings.EmptyLineAfterSwitchCases}"/>
+                    <CheckBox Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" Margin="3" Content="函数声明前后" 
+                              ToolTip="启用后，在函数声明前后各添加一个空行，即使是匿名函数也是如此。" 
+                              IsChecked="{Binding DecompilerSettings.EmptyLineAroundFunctionDeclarations}"/>
+                    <CheckBox Grid.Row="2" Grid.Column="1" VerticalAlignment="Center" Margin="3" Content="静态初始化前后" 
+                              ToolTip="启用后，在静态初始化前后各添加一个空行，尽可能将连续的静态变量组合在一起。" 
+                              IsChecked="{Binding DecompilerSettings.EmptyLineAroundStaticInitialization}"/>
+                </Grid>
+            </Grid>
+            <Grid Margin="10,3,10,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="110"/>
+                    <ColumnDefinition Width="*" MinWidth="60"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="3" Grid.Column="0" Margin="3" Text="执行清理：" 
+                           ToolTip="选择反编译器要执行的特定清理操作。禁用这些操作可能会使代码变得更难看或“不正确”，但可以显示底层逻辑。"/>
+                <Grid Grid.Row="3" Grid.Column="2" Margin="3,3,3,3">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" MinWidth="220"/>
+                        <ColumnDefinition Width="Auto" MinWidth="220"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <CheckBox Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Margin="3" Content="try/catch/finally 重写"
+                              ToolTip="启用后，编译器为 try/catch/finally 语句生成的代码和逻辑将被重写为（尝试）看起来像原始代码。" 
+                              IsChecked="{Binding DecompilerSettings.CleanupTry}"/>
+                    <CheckBox Grid.Row="0" Grid.Column="1" VerticalAlignment="Center" Margin="3" Content="将 else 转换为 continue" 
+                              ToolTip="启用后，循环中 &quot;else&quot; 的某些用法可以转换为 &quot;continue&quot; 语句，使代码更易读。仅在能保证准确性时生效。" 
+                              IsChecked="{Binding DecompilerSettings.CleanupElseToContinue}"/>
+                    <CheckBox Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Margin="3" Content="默认参数值" 
+                              ToolTip="启用后，将使用具名函数参数的默认值语法。编译器生成的 if 语句会被转换为此形式，保持准确性。" 
+                              IsChecked="{Binding DecompilerSettings.CleanupDefaultArgumentValues}"/>
+                    <CheckBox Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" Margin="3" Content="内置数组变量语法" 
+                              ToolTip="启用后，某些内置全局变量（如 &quot;view_xview&quot;）在被检测为不使用数组访问器时，将按原样打印，而非使用编译器生成的语法。" 
+                              IsChecked="{Binding DecompilerSettings.CleanupBuiltinArrayVariables}"/>
+                    <CheckBox Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" Margin="3" Content="限定局部变量声明作用域" 
+                              ToolTip="启用后，局部变量声明将根据其作用域放置，作用域基于代码中的使用情况进行检测。" 
+                              IsChecked="{Binding DecompilerSettings.CleanupLocalVarDeclarations}"/>
+                </Grid>
+            </Grid>
+            <Separator Margin="10,0,10,0"/>
+            <Grid Margin="10,10,10,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <local:ButtonDark Grid.Column="0" Click="RestoreButton_Click" Padding="8,2,8,2" HorizontalAlignment="Right" x:Name="RestoreButton">恢复默认设置</local:ButtonDark>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</Window>
